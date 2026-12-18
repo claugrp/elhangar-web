@@ -7,3 +7,5 @@ Web estática profesional (HTML/CSS/JS) lista para GitHub Pages. Sin Command Upl
 4. Subir cambios al repo y verificar la URL pública.
 ## Publicación sugerida
 Repo público `elhangar-web` (o `elhangarsc.github.io` si se crea esa cuenta/org) con Pages desde `main` raíz.
+
+- Lore: artículos en `lore/`, adaptados de publicaciones oficiales CIG, con fuentes en cada artículo.
