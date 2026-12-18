@@ -15,7 +15,7 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/site
           python3 -c "import zipfile; zipfile.ZipFile('web-el-hangar.zip').extractall('/tmp/site')"
-          rm -rf /tmp/site/.git /tmp/site/.github /tmp/site/__MACOSX
+          rm -rf /tmp/site/.git /tmp/site/.github /tmp/site/__MACOSX /tmp/site/web-el-hangar
           find /tmp/site -name .DS_Store -delete
           test -f /tmp/site/index.html
           test -f /tmp/site/lore/historia-humanidad.html
@@ -30,4 +30,4 @@ jobs:
           git diff --cached --stat
           git commit -m 'Actualiza la web: sección Lore e Historia de la humanidad'
           git push -u origin actualizacion-lore
-          gh pr create --base main --head actualizacion-lore --title 'Actualiza la web: sección Lore e Historia de la humanidad' --body 'Contenido extraído de web-el-hangar.zip (web completa en la raíz). El ZIP y el workflow temporal se borran en este PR. README.md, CNAME y .nojekyll se conservan si no vienen en el ZIP.' || echo 'PR no creado por Actions: crear manualmente desde la rama actualizacion-lore'
+          gh pr create --base main --head actualizacion-lore --title 'Actualiza la web: sección Lore e Historia de la humanidad' --body 'Contenido extraído de web-el-hangar.zip (web completa en la raíz; se excluye la carpeta web-el-hangar duplicada que trae el ZIP). El ZIP y el workflow temporal se borran en este PR.' || echo 'PR no creado por Actions: crear manualmente desde la rama actualizacion-lore'
