@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://elhangar-web.pages.dev/sitemap.xml
