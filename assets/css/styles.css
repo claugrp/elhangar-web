@@ -145,3 +145,16 @@ td{color:#e8e2d2;background:rgba(16,16,16,.6)}
   .brand{font-size:.9rem}
   .cta{display:none}
 }
+
+/* ---------- Randomizador de referidos ---------- */
+.randomizer{background:linear-gradient(135deg,#1a1700,#0c0c0c);border:1px solid rgba(255,212,0,.55);border-radius:20px;padding:30px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+.randomizer-label{color:var(--yellow);font-weight:900;letter-spacing:.13em;text-transform:uppercase;font-size:.74rem;margin:0 0 10px}
+.randomizer-status,.randomizer-form p{color:var(--muted);font-size:.92rem}
+.randomizer-form{border:1px solid var(--line);border-radius:16px;padding:20px;background:rgba(0,0,0,.38)}
+.randomizer-form label{display:block;font-weight:900;margin-bottom:10px}
+.randomizer-input-row{display:flex;gap:10px}
+.randomizer-input-row input{min-width:0;flex:1;background:#050505;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:12px 16px;font:700 1rem ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase}
+.randomizer-input-row input:focus{outline:2px solid var(--yellow);outline-offset:2px;border-color:var(--yellow)}
+.randomizer-message{min-height:1.5em;margin-bottom:0}
+.randomizer-message.ok{color:#9be15d}.randomizer-message.error{color:#ff8a80}
+@media(max-width:760px){.randomizer{grid-template-columns:1fr;padding:22px}.randomizer-input-row{flex-direction:column}.randomizer-input-row .btn{justify-content:center}}
