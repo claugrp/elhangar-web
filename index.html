@@ -3,7 +3,7 @@
 <meta property="og:title" content="El Hangar — Star Citizen en español"><meta property="og:description" content="Noticias diarias, vídeos y guías sin humo."><meta property="og:image" content="assets/img/hero.webp">
 <link rel="icon" href="assets/img/logo.png"><link rel="stylesheet" href="assets/css/styles.css"></head><body>
 <header class="topbar"><nav class="nav"><a class="brand" href="./"><img src="assets/img/logo.png" alt="El Hangar">EL <span>HANGAR</span></a>
-<div class="links"><a href="#noticias">Noticias</a><a href="#videos">Vídeos</a><a href="#guias">Guías</a><a href="#lore">Lore</a><a href="#herramientas">Herramientas</a><a href="#comunidad">Comunidad</a></div>
+<div class="links"><a href="#noticias">Noticias</a><a href="#videos">Vídeos</a><a href="#guias">Guías</a><a href="#lore">Lore</a><a href="#herramientas">Herramientas</a><a href="#randomizador">Randomizador</a><a href="#comunidad">Comunidad</a></div>
 <a class="cta" href="https://www.robertsspaceindustries.com/enlist?referral=STAR-RC3B-2NZY" rel="noopener">Empezar en el verso</a></nav></header>
 
 <main>
@@ -15,7 +15,7 @@
 <div class="stats"><div class="stat"><b data-updated>—</b><span>Última actualización</span></div><div class="stat"><b>PTU / Live</b><span>Estado explicado cada día</span></div><div class="stat"><b>30·06·2027</b><span>Fecha anunciada Squadron 42</span></div><div class="stat"><b>ES</b><span>Comunidad hispana</span></div></div>
 </div></section>
 
-<section id="noticias"><div class="section-head"><div><p class="eyebrow">Actualidad</p><h2>Lo último en el verso</h2></div><p class="sub">Hecho, declaración y opinión separados. Si CIG no lo ha confirmado, aquí no se vende como confirmado.</p></div>
+<section id="noticias"><div class="section-head"><div><p class="eyebrow">Actualidad</p><h2>Lo último en el verso</h2></div><p class="sub">Noticias directas, con la fuente oficial al final de cada artículo.</p></div>
 <div class="grid" id="news-grid"></div></section>
 
 <section id="videos"><div class="section-head"><div><p class="eyebrow">Vídeo</p><h2>El Hangar en pantalla</h2></div><p class="sub">Vídeos largos, cortos y análisis. El mismo contenido en YouTube, Instagram y TikTok.</p></div>
@@ -42,10 +42,33 @@
 <a class="tool" href="https://starcitizen.tools" rel="noopener"><b>Wiki SC</b><p>Referencia comunitaria completa.</p></a>
 </div></section>
 
+<section id="randomizador"><div class="section-head"><div><p class="eyebrow">Comunidad</p><h2>Randomizador de referidos</h2></div><p class="sub">Solo tu código. Sin nombre, sin correo y sin formulario raro: lo añades y entra en el sorteo para quien cree su cuenta desde El Hangar.</p></div>
+<div class="randomizer">
+  <div class="randomizer-main">
+    <p class="randomizer-label">Código elegido al azar</p>
+    <div class="code" id="random-code" aria-live="polite">STAR-RC3B-2NZY</div>
+    <div class="actions">
+      <a class="btn primary" id="random-link" href="https://www.robertsspaceindustries.com/enlist?referral=STAR-RC3B-2NZY" rel="noopener">Crear cuenta con este código</a>
+      <button class="btn ghost" type="button" id="random-again">Otro al azar</button>
+      <button class="btn ghost" type="button" id="copy-random">Copiar código</button>
+    </div>
+    <p class="randomizer-status" id="randomizer-status">Cargando códigos de la comunidad…</p>
+  </div>
+  <form class="randomizer-form" id="randomizer-form">
+    <label for="referral-code">Añade tu código</label>
+    <div class="randomizer-input-row">
+      <input id="referral-code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="STAR-XXXX-XXXX" aria-describedby="randomizer-help randomizer-message" required>
+      <button class="btn primary" type="submit">Añadir</button>
+    </div>
+    <p id="randomizer-help">Formato STAR-XXXX-XXXX. Nada más.</p>
+    <p class="randomizer-message" id="randomizer-message" aria-live="polite"></p>
+  </form>
+</div></section>
+
 <section id="comunidad"><div class="referral"><div><p class="eyebrow">Nuevo en Star Citizen</p><h2>Entra con ventaja</h2>
-<p>Si vas a crear tu cuenta, usa nuestro código de referido al registrarte: recibes un extra en el juego y apoyas a El Hangar sin pagar más.</p>
-<div class="actions"><a class="btn primary" href="https://www.robertsspaceindustries.com/enlist?referral=STAR-RC3B-2NZY" rel="noopener">Crear cuenta con referido</a>
-<button class="btn ghost" id="copy" onclick="copyCode()">Copiar código</button></div></div>
+<p>Si vas a crear tu cuenta, usa un código de referido al registrarte: recibes un extra en el juego y apoyas a la comunidad sin pagar más.</p>
+<div class="actions"><a class="btn primary" href="#randomizador">Usar el randomizador</a>
+<button class="btn ghost" id="copy" onclick="copyCode()">Copiar código de El Hangar</button></div></div>
 <div class="code">STAR-RC3B-2NZY</div></div></section>
 </main>
 

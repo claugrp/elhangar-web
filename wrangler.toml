@@ -1,0 +1,9 @@
+name = "elhangar-web"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-19"
+
+# Al crear la D1 gratuita en Cloudflare, descomentar y pegar su database_id.
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "elhangar-referrals"
+# database_id = "PEGAR_ID_D1"
