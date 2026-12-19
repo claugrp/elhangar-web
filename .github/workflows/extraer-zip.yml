@@ -1,0 +1,36 @@
+name: Extraer ZIP web
+on:
+  push:
+    branches: [actualiza-web-buscador-guias]
+    paths: ['web-el-hangar.zip']
+permissions:
+  contents: write
+jobs:
+  extraer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extraer el ZIP sobre la rama y limpiar temporales
+        run: |
+          set -euo pipefail
+          ls -lh web-el-hangar.zip
+          unzip -l web-el-hangar.zip | head -n 200
+          rm -rf /tmp/extraido
+          mkdir -p /tmp/extraido
+          unzip -q web-el-hangar.zip -d /tmp/extraido
+          SRC=/tmp/extraido
+          count=$(find "$SRC" -mindepth 1 -maxdepth 1 | wc -l)
+          first=$(find "$SRC" -mindepth 1 -maxdepth 1 -print -quit)
+          if [ "$count" -eq 1 ] && [ -d "$first" ] && [ ! -f "$SRC/index.html" ]; then SRC="$first"; fi
+          echo "Origen: $SRC"
+          find "$SRC" -maxdepth 2 -print | sort | head -n 200
+          rm -rf "$SRC/.git" "$SRC/.github"
+          cp -a "$SRC"/. .
+          rm -f web-el-hangar.zip .github/workflows/extraer-zip.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          git commit -m "Actualiza la web desde el ZIP: buscador de guias"
+          git push origin HEAD:actualiza-web-buscador-guias
