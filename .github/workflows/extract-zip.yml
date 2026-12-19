@@ -1,0 +1,43 @@
+name: Extraer ZIP web
+on:
+  push:
+    branches: [web-zip-20261219-randomizador]
+    paths:
+      - web-el-hangar.zip
+      - .github/workflows/extract-zip.yml
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: web-zip-20261219-randomizador
+      - name: Inspeccionar ZIP
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/webzip && mkdir -p /tmp/webzip
+          unzip -Z1 web-el-hangar.zip > /tmp/entries.txt
+          echo "ENTRADAS=$(wc -l < /tmp/entries.txt)"
+          if grep -Eq '(^/|(^|/)\.\.(/|$))' /tmp/entries.txt; then echo "Ruta no segura"; exit 1; fi
+          unzip -q -o web-el-hangar.zip -d /tmp/webzip
+          SRC=/tmp/webzip
+          if [ ! -f "$SRC/index.html" ]; then
+            CANDIDATE=$(find /tmp/webzip -mindepth 2 -maxdepth 2 -name index.html | head -n1 || true)
+            if [ -n "$CANDIDATE" ]; then SRC=$(dirname "$CANDIDATE"); fi
+          fi
+          echo "SRC=$SRC"
+          test -f "$SRC/index.html"
+          find "$SRC" -type l -print > /tmp/links.txt
+          echo "ENLACES=$(wc -l < /tmp/links.txt)"
+          cat /tmp/links.txt
+          echo "--- ARCHIVOS ---"
+          (cd "$SRC" && find . -type f | sort)
+          echo "--- RANDOMIZADOR ---"
+          grep -RIn --include='*.html' --include='*.js' --include='*.css' -E 'randomizador' "$SRC" | cut -c1-400 | head -n 100 || true
+          echo "--- LIVE ---"
+          grep -RIn --include='*.html' --include='*.js' -E '\bLive\b' "$SRC" | cut -c1-400 | head -n 100 || true
+          echo "--- HECHO ---"
+          grep -RIn --include='*.html' --include='*.js' -E '\bHecho\b' "$SRC" | cut -c1-400 | head -n 100 || true
