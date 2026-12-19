@@ -1,9 +1,9 @@
 window.ELHANGAR={
-updated:"18 diciembre 2026",
+updated:"19 diciembre 2026",
 news:[
-{tag:"Squadron 42",date:"16 dic 2026",title:"Squadron 42 ya tiene fecha: 30 de junio de 2027",text:"CIG anunció fecha, wishlist en RSI y Steam y VR completa en el lanzamiento. Sin precio ni reserva todavía: ojo con venderlo como cerrado.",img:"assets/img/squadron42.jpg",url:"noticias/squadron-42-fecha.html"},
-{tag:"PTU",date:"18 dic 2026",title:"PTU o Live: qué te conviene probar este fin de semana",text:"La PTU sirve para ver lo nuevo antes, pero no para construir tu progreso. Te lo explicamos sin humo.",img:"assets/img/ptu.jpg",url:"guias/ptu-vs-live.html"},
-{tag:"Combate",date:"17 dic 2026",title:"Misiles +145 %: un misil, una muerte",text:"El cambio de daño que está moviendo el meta y qué significa para quien vuela cazas pequeños.",img:"assets/img/misiles.jpg",url:"noticias/misiles-145.html"}
+{tag:"PTU · Alpha 5.0",date:"18 dic 2026",title:"Alpha 5.0 RC1 en el PTU y la mayor actualización VR de CIG",text:"Build 13459838 abierta a todos los backers: Origin M60 como interceptor, contratos y minería de Nyx I arreglados, Virtual Theater en VR y todavía sin fecha oficial de Live. Qué significa RC1 y qué hacer este fin de semana.",img:"assets/img/ptu.jpg",url:"noticias/alpha-5-0-rc1-vr.html"},
+{tag:"Combate",date:"17 dic 2026",title:"Misiles +145 %: un misil, una muerte",text:"El ajuste que está moviendo el meta del PTU: los misiles dejan de ser presión secundaria y pasan a decidir combates. A quién beneficia, a quién castiga y por qué no debes reorganizar tu flota por un número de pruebas.",img:"assets/img/misiles.jpg",url:"noticias/misiles-145.html"},
+{tag:"Squadron 42",date:"16 dic 2026",title:"Squadron 42 ya tiene fecha: 30 de junio de 2027",text:"Fecha concreta tras años de ventanas, wishlist en RSI y Steam y VR completa en el lanzamiento. Sin precio ni reserva todavía: qué está confirmado, qué no, y cómo leer el anuncio sin humo.",img:"assets/img/squadron42.jpg",url:"noticias/squadron-42-fecha.html"}
 ],
 videos:[
 {id:"-Iw05sixzVg",title:"Star Citizen ha cambiado mucho desde la 4.8"},
