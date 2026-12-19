@@ -1,0 +1,64 @@
+name: Descomprimir zip temporal
+on:
+  push:
+    paths: [ 'web-el-hangar.zip' ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  descomprimir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Extraer zip sobre el repo
+        run: |
+          set -e
+          cp wrangler.toml /tmp/wrangler.toml.bak
+          DB_ID=$(sed -n 's/.*database_id *= *"\([^"]*\)".*/\1/p' wrangler.toml | head -n 1)
+          PROJECT_NAME=$(sed -n 's/^name *= *"\([^"]*\)".*/\1/p' wrangler.toml | head -n 1)
+          echo "Contenido del zip:"
+          unzip -l web-el-hangar.zip | head -n 250
+          rm -rf /tmp/extraido && mkdir -p /tmp/extraido
+          unzip -o web-el-hangar.zip -d /tmp/extraido
+          SRC=/tmp/extraido
+          if [ ! -f "$SRC/index.html" ]; then
+            for d in /tmp/extraido/*/; do
+              if [ -f "$d/index.html" ] && { [ -f "$d/wrangler.toml" ] || [ -d "$d/assets" ] || [ -d "$d/guias" ]; }; then SRC=${d%/}; break; fi
+            done
+          fi
+          echo "Origen de la copia: $SRC"
+          cp -a "$SRC"/. .
+          rm -f web-el-hangar.zip .github/workflows/descomprimir-zip.yml
+          if [ -f wrangler.toml ]; then
+            if grep -q 'database_id' wrangler.toml && [ -n "$DB_ID" ]; then
+              sed -i "s|database_id *= *\"[^\"]*\"|database_id = \"$DB_ID\"|" wrangler.toml
+              sed -i "s|binding *= *\"[^\"]*\"|binding = \"DB\"|" wrangler.toml
+              sed -i "s|database_name *= *\"[^\"]*\"|database_name = \"elhangar-db\"|" wrangler.toml
+            else
+              cp /tmp/wrangler.toml.bak wrangler.toml
+            fi
+            if [ -n "$PROJECT_NAME" ]; then
+              sed -i "s|^name *= *\"[^\"]*\"|name = \"$PROJECT_NAME\"|" wrangler.toml
+            fi
+          else
+            cp /tmp/wrangler.toml.bak wrangler.toml
+          fi
+          echo "=== wrangler.toml ==="
+          cat wrangler.toml
+          echo "=== guias/ ==="
+          ls -la guias || true
+          echo "=== sitemap / robots ==="
+          ls -l sitemap.xml robots.txt 2>/dev/null || true
+          head -n 100 sitemap.xml 2>/dev/null || true
+          echo "=== menciones starter ==="
+          grep -ri "starter" guias index.html sitemap.xml 2>/dev/null | head -n 60 || true
+      - name: Commit y push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Extrae web-el-hangar.zip: guias starter, hub y sitemap" || echo "Sin cambios"
+          git push
