@@ -1,27 +1,39 @@
-# El Hangar — web
-Web profesional (HTML/CSS/JS) lista para Cloudflare Pages; compatible como estática en GitHub Pages, salvo la lista compartida del randomizador. Sin Command Uplink.
-Publicada en https://claugrp.github.io/elhangar-web/ · Repo `claugrp/elhangar-web`.
+# El Hangar — Star Citizen en español
 
-## Diseño (reglas de Claudio, 19 dic 2026)
-- Títulos contenidos: h1 portada máx. ~3.9rem, h1 artículo máx. ~2.7rem, h2 máx. ~2.1rem. Nada de titulares que tapen el texto.
-- Layout ancho: contenedor 1440px con padding fluido; artículos hasta 1160px con texto a 76ch.
-- Responsive real: nav con enlaces desplazables en móvil, rejillas 3→2→1, tablas con scroll horizontal, sin overflow-x.
-- Noticias con contenido rico: standfirst, caja «Lo esencial en 30 segundos», secciones y fuente oficial enlazada al final; empezar directamente por la noticia, sin etiquetas «Hecho/Declaración/Opinión». Plantilla: `noticias/alpha-5-0-rc1-vr.html`.
-- Guía de inicio completa con índice lateral (`.guide-layout` + `.toc`).
+Web estática (HTML/CSS/JS, sin build) desplegada en Cloudflare Pages:
+<https://elhangar-web.pages.dev/>
 
-## Actualización diaria
-1. Editar `assets/js/data.js`: fecha, noticias (tarjeta con resumen rico) y vídeos.
-2. Crear artículo en `noticias/` o guía en `guias/` copiando una existente (misma estructura y clases).
-3. Imagen oficial CIG nueva y nítida en `assets/img/`, crédito CIG/RSI; naves en acción antes que renders quietos.
-4. Referido STAR-RC3B-2NZY siempre aditivo al final, sin borrar contenido existente.
-5. Subir cambios al repo y verificar la URL pública (portada + artículo).
+## Estructura
 
-## Secciones
-- Noticias: `noticias/` · Guías: `guias/` · Lore: `lore/` (adaptado de publicaciones oficiales CIG, con fuentes en cada artículo).
+- `index.html` — portada (noticias, guías, lore, randomizador de referidos).
+- `buscar.html` — buscador de noticias, guías y lore, sin dependencias:
+  insensible a acentos, AND entre términos, filtros por tipo y `?q=`
+  compartible. Índice en `assets/js/search-index.js`
+  (regenerar con `node tools/generar-indice.mjs`).
+- `noticias/` — noticias (plantilla en `noticias/plantilla-noticia-diaria.html`).
+- `guias/` — guías: empezar en Star Citizen, PTU vs Live, código de
+  referido, StarDeck, elegir nave y profesiones.
+- `lore/` — trasfondo del verso.
+- `assets/` — CSS, JS (`data.js`, `main.js`, buscador) e imágenes.
+- `functions/api/referrals.js` — randomizador de códigos de referido:
+  `GET`/`POST /api/referrals` sobre Cloudflare D1 (binding `DB`,
+  base `elhangar-referrals`, ver `wrangler.toml`).
+- `functions/api/health.js` — `GET /api/health`: 200 si D1 responde.
+- `migrations/` — migraciones D1 (tabla `referral_codes` e índice).
+- `wrangler.toml` — configuración de Cloudflare Pages + D1.
+  No sustituir el `database_id` por placeholders.
 
-## Randomizador de referidos (Cloudflare)
-- Visible en portada: `index.html#randomizador`. Solo pide el código, formato `STAR-XXXX-XXXX`; sin nombre ni correo.
-- Frontend: `assets/js/main.js` llama a `/api/referrals`. En GitHub Pages u otro hosting estático usa respaldo local y lo dice en pantalla; la lista compartida necesita Cloudflare.
-- Backend preparado para Cloudflare Pages Functions: `functions/api/referrals.js` (GET lista códigos, POST añade uno, duplicados ignorados).
-- Base gratuita D1: crear `elhangar-referrals`, aplicar `migrations/0001_referral_codes.sql`, enlazarla en Pages como binding `DB` y pegar su ID en `wrangler.toml` si se despliega con Wrangler.
-- Dominio propio: se puede conectar después en Cloudflare Pages sin cambiar el código.
+## Desarrollo
+
+Sin build: servir la carpeta con cualquier servidor estático, o
+`npm run dev` (wrangler) para probar también `/api/*` con D1.
+
+## Noticias diarias
+
+1. Copiar `noticias/plantilla-noticia-diaria.html` a
+   `noticias/AAAA-MM-DD-slug.html`, rellenar y quitar `noindex`.
+2. Tarjeta nueva primera en `news` de `assets/js/data.js` + fecha `updated`.
+3. Regenerar el índice del buscador: `node tools/generar-indice.mjs`.
+
+Fan site no oficial. Star Citizen® y Squadron 42® son marcas de
+Cloud Imperium Rights LLC / Cloud Imperium Rights Ltd.
