@@ -1,0 +1,61 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- PLANTILLA DE NOTICIA DIARIA — copiar a noticias/AAAA-MM-DD-slug.html y rellenar.
+     Checklist diaria (5 min):
+     1. Título directo, sin etiquetas «Hecho/Declaración/Opinión»: empezar por la noticia.
+     2. meta description = resumen rico (sale en Google y en el buscador).
+     3. meta keywords = 4-6 etiquetas (alimentan el buscador).
+     4. <time datetime> con la fecha real; imagen oficial CIG nueva y nítida,
+        naves en acción antes que render quieto; crédito CIG/RSI en el pie.
+     5. Fuente oficial enlazada al final (web RSI o Spectrum). Referido aditivo.
+     6. Añadir la tarjeta en assets/js/data.js (news, primera posición) y
+        regenerar el índice: node tools/generar-indice.mjs
+     7. Publicar y verificar portada + artículo + buscar.html?q=… -->
+<title>TÍTULO DE LA NOTICIA — El Hangar</title>
+<meta name="description" content="RESUMEN RICO EN 1-2 FRASES: qué ha pasado, a quién afecta y qué hacer.">
+<meta name="keywords" content="etiqueta1, etiqueta2, parche, nave, PTU">
+<meta name="robots" content="noindex"><!-- quitar esta línea en la noticia real -->
+<meta property="og:title" content="TÍTULO DE LA NOTICIA"><meta property="og:description" content="RESUMEN CORTO PARA REDES.">
+<meta property="og:image" content="../assets/img/IMAGEN-OFICIAL-CIG.jpg">
+<link rel="icon" href="../assets/img/logo.png"><link rel="stylesheet" href="../assets/css/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"TÍTULO DE LA NOTICIA",
+ "datePublished":"AAAA-MM-DD","author":{"@type":"Organization","name":"El Hangar"},
+ "publisher":{"@type":"Organization","name":"El Hangar"},"inLanguage":"es"}
+</script></head><body>
+<header class="topbar"><nav class="nav"><a class="brand" href="../"><img src="../assets/img/logo.png" alt="El Hangar">EL <span>HANGAR</span></a>
+<div class="links"><a href="../index.html#noticias">Noticias</a><a href="../index.html#videos">Vídeos</a><a href="../index.html#guias">Guías</a><a href="../index.html#lore">Lore</a><a href="../buscar.html">Buscar</a><a href="../index.html#randomizador">Randomizador</a><a href="../index.html#comunidad">Comunidad</a></div>
+<a class="cta" href="https://www.robertsspaceindustries.com/enlist?referral=STAR-RC3B-2NZY" rel="noopener">Empezar en el verso</a></nav></header>
+
+<main><article class="article">
+<p class="eyebrow">Noticias · TEMA</p>
+<h1>TÍTULO DE LA NOTICIA</h1>
+<p class="standfirst">ENTRADILLA: la noticia en dos frases, con lo que cambia para el jugador. Sin rodeos.</p>
+<p class="byline">El Hangar · <time datetime="AAAA-MM-DD">D de MES de AAAA</time></p>
+
+<figure><img src="../assets/img/IMAGEN-OFICIAL-CIG.jpg" alt="DESCRIPCIÓN DE LA IMAGEN">
+<figcaption>Imagen oficial de CIG / RSI.</figcaption></figure>
+
+<div class="keybox"><h2>Lo esencial en 30 segundos</h2>
+<ul>
+<li>QUÉ ha pasado, con build/fecha si aplica.</li>
+<li>A QUIÉN afecta (Live, PTU, todos los backers…).</li>
+<li>QUÉ hacer hoy: entrar, esperar, probar, no tocar la flota…</li>
+</ul></div>
+
+<h2>Qué ha pasado</h2>
+<p>DESARROLLO con datos contrastados de la fuente oficial. Si algo no está confirmado, decirlo tal cual, sin suponer.</p>
+
+<h2>Qué significa para ti</h2>
+<p>IMPLICACIONES prácticas: progreso, aUEC, naves, meta, calendario. Separar la opinión de los hechos y marcarla como opinión si la hay.</p>
+
+<h2>Qué hacer ahora</h2>
+<p>RECOMENDACIÓN concreta y honesta, o «nada, a esperar» si es lo que toca.</p>
+
+<div class="sources"><h2>Fuente oficial</h2>
+<p><a href="URL-OFICIAL-RSI-O-SPECTRUM" rel="noopener">Título del anuncio oficial en RSI / Spectrum</a>. Web de fans, no oficial. Imágenes: CIG / RSI.</p>
+<p>¿Empiezas ahora en Star Citizen? Crea tu cuenta con un código de referido y entra con ventaja: <a href="../index.html#randomizador">randomizador de referidos de El Hangar</a> (código de la casa: STAR-RC3B-2NZY).</p></div>
+</article></main>
+
+<footer><div class="footer"><div><strong>EL HANGAR</strong><p>Comunidad hispana de Star Citizen. Web de fans, no oficial. Imágenes: CIG / RSI.</p></div>
+<div class="social"><a href="https://www.youtube.com/@ELHANGAR">YouTube</a><a href="https://www.instagram.com/elhangarsc">Instagram</a><a href="https://www.tiktok.com/@el.hangar.sc">TikTok</a><a href="https://x.com/ElHangarSC">X</a></div></div></footer>
+</body></html>

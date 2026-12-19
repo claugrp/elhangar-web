@@ -1,0 +1,14 @@
+# Cabeceras para Cloudflare Pages (GitHub Pages las ignora: no rompe nada).
+# Conservadoras a propósito: sin CSP, para no romper los iframes de YouTube.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# JS/CSS sin hash en el nombre: caché corta, revalidación frecuente.
+/assets/*
+  Cache-Control: public, max-age=3600
+
+# La API nunca se cachea (las Functions ya mandan no-store; esto es el cinturón).
+/api/*
+  Cache-Control: no-store

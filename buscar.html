@@ -1,0 +1,39 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buscar en El Hangar — Noticias, guías y lore de Star Citizen</title>
+<meta name="description" content="Busca en las noticias diarias, guías propias y artículos de lore de El Hangar, la comunidad hispana de Star Citizen.">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/search.css"></head><body>
+<header class="topbar"><nav class="nav"><a class="brand" href="./"><img src="assets/img/logo.png" alt="El Hangar">EL <span>HANGAR</span></a>
+<div class="links"><a href="index.html#noticias">Noticias</a><a href="index.html#videos">Vídeos</a><a href="index.html#guias">Guías</a><a href="index.html#lore">Lore</a><a href="buscar.html" aria-current="page">Buscar</a><a href="index.html#randomizador">Randomizador</a><a href="index.html#comunidad">Comunidad</a></div>
+<a class="cta" href="https://www.robertsspaceindustries.com/enlist?referral=STAR-RC3B-2NZY" rel="noopener">Empezar en el verso</a></nav></header>
+
+<main>
+<section id="buscador">
+  <div class="section-head"><div><p class="eyebrow">Buscador</p><h2>Noticias, guías y lore</h2></div>
+  <p class="sub">Busca por nave, parche, especie o tema. Sin acentos también funciona; pulsa <kbd>/</kbd> para saltar al buscador.</p></div>
+
+  <form class="search-form" role="search" onsubmit="return false">
+    <label class="search-label" for="search-input">Qué buscas</label>
+    <input id="search-input" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Ej.: alpha 5.0 live, referido, vanduul, stream deck…"
+           aria-describedby="search-status">
+    <div class="search-filters" role="group" aria-label="Filtrar por tipo">
+      <button class="btn primary" type="button" data-search-filter="todo" aria-pressed="true">Todo</button>
+      <button class="btn ghost" type="button" data-search-filter="noticia" aria-pressed="false">Noticias</button>
+      <button class="btn ghost" type="button" data-search-filter="guia" aria-pressed="false">Guías</button>
+      <button class="btn ghost" type="button" data-search-filter="lore" aria-pressed="false">Lore</button>
+    </div>
+    <p class="search-status" id="search-status" aria-live="polite"></p>
+  </form>
+
+  <div class="grid" id="search-results"></div>
+  <noscript><p class="sub">El buscador necesita JavaScript. Mientras tanto: <a href="index.html#noticias">noticias</a>, <a href="index.html#guias">guías</a> y <a href="index.html#lore">lore</a> desde la portada.</p></noscript>
+</section>
+</main>
+
+<footer><div class="footer"><div><strong>EL HANGAR</strong><p>Comunidad hispana de Star Citizen. Web de fans, no oficial. Imágenes: CIG / RSI.</p></div>
+<div class="social"><a href="https://www.youtube.com/@ELHANGAR">YouTube</a><a href="https://www.instagram.com/elhangarsc">Instagram</a><a href="https://www.tiktok.com/@el.hangar.sc">TikTok</a><a href="https://x.com/ElHangarSC">X</a></div></div></footer>
+<script src="assets/js/search-index.js"></script>
+<script src="assets/js/search.js"></script>
+</body></html>

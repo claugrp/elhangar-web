@@ -1,8 +1,8 @@
-name = "elhangar-web"
-pages_build_output_dir = "."
-compatibility_date = "2026-12-19"
-
+name="elhangar-web"
+pages_build_output_dir="."
+compatibility_date="2026-12-19"
 [[d1_databases]]
-binding = "DB"
-database_name = "elhangar-referrals"
-database_id = "d149e734-628e-47d4-93c3-6bf0b9ef3be6"
+binding="DB"
+database_name="elhangar-referrals"
+database_id="REPLACE_WITH_D1_ID"
+migrations_dir="migrations"

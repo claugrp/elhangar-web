@@ -1,0 +1,17 @@
+/* Índice de búsqueda de El Hangar: noticias, guías y lore.
+   Generado/mantenido con: node tools/generar-indice.mjs
+   Añadir aquí (o regenerar) cada noticia diaria nueva. */
+window.ELHANGAR_SEARCH_INDEX = [
+  { type: "noticia", date: "2026-12-19", title: "Alpha 5.0 ya está en Live, sin wipe", excerpt: "CIG movió la 5.0 a Live el viernes 18: persistencia conservada, 20.000 aUEC, Nyx I con Génesis, 5 naves y vehículos y celebración oficial el martes 22 con tráilers.", tags: ["Live", "Alpha 5.0", "Nyx", "Génesis", "persistencia"], url: "noticias/alpha-5-0-live.html" },
+  { type: "noticia", date: "2026-12-18", title: "Alpha 5.0 RC1 en el PTU y la mayor actualización VR de CIG", excerpt: "Build 13459838 abierta a todos los backers: Origin M60 como interceptor, contratos y minería de Nyx I arreglados y Virtual Theater en VR.", tags: ["PTU", "Alpha 5.0", "RC1", "VR", "M60", "Nyx"], url: "noticias/alpha-5-0-rc1-vr.html" },
+  { type: "noticia", date: "2026-12-17", title: "Misiles +145 %: un misil, una muerte", excerpt: "El ajuste que está moviendo el meta del PTU: los misiles dejan de ser presión secundaria y pasan a decidir combates.", tags: ["combate", "misiles", "meta", "PTU"], url: "noticias/misiles-145.html" },
+  { type: "noticia", date: "2026-12-16", title: "Squadron 42 ya tiene fecha: 30 de junio de 2027", excerpt: "Fecha concreta tras años de ventanas, wishlist en RSI y Steam y VR completa en el lanzamiento. Sin precio ni reserva todavía.", tags: ["Squadron 42", "fecha", "VR", "Steam"], url: "noticias/squadron-42-fecha.html" },
+  { type: "guia", title: "Empezar en Star Citizen sin tirar el dinero", excerpt: "Guía completa: qué pack comprar y cuál no, referido, controles, misiones, errores de novato y ruta de la primera semana.", tags: ["principiantes", "pack", "referido", "controles", "misiones"], url: "guias/empezar-star-citizen.html" },
+  { type: "guia", title: "PTU vs Live, explicado claro", excerpt: "Dos servidores, dos juegos: cuándo probar lo nuevo en el PTU y cuándo construir tu progreso en Live.", tags: ["PTU", "Live", "servidores", "progreso"], url: "guias/ptu-vs-live.html" },
+  { type: "guia", title: "Código de referido: cómo funciona", excerpt: "Qué ganas tú, qué gana quien te invita y cómo no meter la pata al registrarte.", tags: ["referido", "registro", "cuenta nueva"], url: "guias/codigo-referido.html" },
+  { type: "guia", title: "StarDeck: tu Stream Deck se convierte en cabina", excerpt: "El plugin oficial y gratuito de CIG, paso a paso: instalación, telemetría, páginas que cambian solas y casi 200 acciones.", tags: ["StarDeck", "Stream Deck", "plugin", "telemetría"], url: "guias/stardeck-stream-deck.html" },
+  { type: "lore", title: "De la Tierra al Imperio", excerpt: "Nueve siglos, dos guerras y una dinastía: cómo llegamos hasta aquí.", tags: ["historia", "UEE", "Tierra", "Imperio"], url: "lore/historia-humanidad.html" },
+  { type: "lore", title: "Banu y Xi'an", excerpt: "Comerciar con quien no se parece a ti.", tags: ["especies", "Banu", "Xi'an", "comercio"], url: "lore/banu-xian.html" },
+  { type: "lore", title: "Vanduul y Tevarin", excerpt: "Las guerras que hicieron al Imperio.", tags: ["guerras", "Vanduul", "Tevarin"], url: "lore/vanduul-tevarin.html" },
+  { type: "lore", title: "Ciudadano o civil", excerpt: "La línea invisible que explica medio verso.", tags: ["UEE", "ciudadanía", "civil"], url: "lore/ciudadania-uee.html" }
+];
