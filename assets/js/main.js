@@ -1,7 +1,7 @@
 const d=window.ELHANGAR;
 document.querySelectorAll('[data-updated]').forEach(e=>e.textContent=d.updated);
 const news=document.getElementById('news-grid');
-if(news)news.innerHTML=d.news.map(n=>`<article class="card"><a href="${n.url}"><img src="${n.img}" alt=""><div class="card-body"><span class="tag">${n.tag}</span><h3>${n.title}</h3><p>${n.text}</p><span class="meta">${n.date} · Leer en El Hangar →</span></div></a></article>`).join('');
+const parseSpanishDate=value=>{const months={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,oct:9,nov:10,dic:11};const match=String(value||'').trim().toLowerCase().match(/^(\d{1,2})\s+([a-z]+)\.?\s+(\d{4})/);if(!match||months[match[2].slice(0,3)]===undefined)return 0;return Date.UTC(+match[3],months[match[2].slice(0,3)],+match[1]);};const sortedNews=[...(d.news||[])].sort((a,b)=>parseSpanishDate(b.date)-parseSpanishDate(a.date));if(news)news.innerHTML=sortedNews.map(n=>`<article class="card"><a href="${n.url}"><img src="${n.img}" alt=""><div class="card-body"><span class="tag">${n.tag}</span><h3>${n.title}</h3><p>${n.text}</p><span class="meta">${n.date} · Leer en El Hangar →</span></div></a></article>`).join('');
 const videos=document.getElementById('video-grid');
 if(videos)videos.innerHTML=d.videos.map(v=>`<div><div class="video"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${v.id}" title="${v.title}" allowfullscreen></iframe></div><h3>${v.title}</h3></div>`).join('');
 async function copyCode(){await navigator.clipboard.writeText('STAR-RC3B-2NZY');const b=document.getElementById('copy');if(b)b.textContent='Código copiado ✓'}
