@@ -62,6 +62,7 @@ h2{font-size:clamp(1.45rem,2.6vw,2.1rem);margin:.08em 0;text-transform:uppercase
 .tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .tool{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 .tool b{color:var(--yellow)}
+.tool-icon{width:44px;height:44px;border-radius:10px;display:block;margin-bottom:10px;object-fit:cover}
 .tool p{color:var(--muted);margin:.35em 0 0;font-size:.94rem}
 .referral{background:linear-gradient(135deg,#1a1700,#0c0c0c);border:1px solid rgba(255,212,0,.55);border-radius:20px;padding:30px;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center}
 .referral p{color:#e8e2d2;max-width:62ch}
